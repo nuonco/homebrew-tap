@@ -1,67 +1,67 @@
 class Nuon < Formula
   desc "CLI client for Nuon with Language Server Protocol support"
   homepage "https://www.nuon.co/"
-  version "0.19.1322"
+  version "0.19.1324"
 
   # CLI binary
   if OS.mac? && Hardware::CPU.intel?
-    url "https://nuon-artifacts.s3.us-west-2.amazonaws.com/cli/0.19.1322/nuon_darwin_amd64"
-    sha256 "e04afbca1a34a9e58e9f16d9fe4825334b04138de06755b5bc597df79186f4b8"
+    url "https://nuon-artifacts.s3.us-west-2.amazonaws.com/cli/0.19.1324/nuon_darwin_amd64"
+    sha256 "a3cabd68b4e19a5e7a739f69fbf6e508975df22003c3b3e4ac3103c9be93ee08"
   end
 
   if OS.mac? && Hardware::CPU.arm?
-    url "https://nuon-artifacts.s3.us-west-2.amazonaws.com/cli/0.19.1322/nuon_darwin_arm64"
-    sha256 "7e51dddc5112d9dcda2be8df243843cbcf5f2739592fcc97c169990816d2d81d"
+    url "https://nuon-artifacts.s3.us-west-2.amazonaws.com/cli/0.19.1324/nuon_darwin_arm64"
+    sha256 "ee58ccda379a79cf021df28711e6bddf8f6dd0ed106302c8eec9a3c16afed5d5"
   end
 
   if OS.linux? && Hardware::CPU.intel?
-    url "https://nuon-artifacts.s3.us-west-2.amazonaws.com/cli/0.19.1322/nuon_linux_amd64"
-    sha256 "963282f3ba5881be5f9ea32c5f15acb673d8dffc88ea5bc71fbf0227d9fdc7e4"
+    url "https://nuon-artifacts.s3.us-west-2.amazonaws.com/cli/0.19.1324/nuon_linux_amd64"
+    sha256 "b555a12fc1eecf0805f5cd7bea94cc9b2a4192cfd303fb64cca522101f51d0fe"
   end
 
   if OS.linux? && Hardware::CPU.arm? && !Hardware::CPU.is_64_bit?
-    url "https://nuon-artifacts.s3.us-west-2.amazonaws.com/cli/0.19.1322/nuon_linux_arm"
-    sha256 "61f5e8d06baa54517d1c49cd03284474570a49b81ccf958a6fac637014f6a7ab"
+    url "https://nuon-artifacts.s3.us-west-2.amazonaws.com/cli/0.19.1324/nuon_linux_arm"
+    sha256 "7343fa59869dd60ffe84e317fa4a263d2bfee848adae966feabdb2933f50ddda"
   end
 
   if OS.linux? && Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-    url "https://nuon-artifacts.s3.us-west-2.amazonaws.com/cli/0.19.1322/nuon_linux_arm64"
-    sha256 "4a522ff82ec716dbe00ed01779612612558e1f42f55910f174bd0652de24d659"
+    url "https://nuon-artifacts.s3.us-west-2.amazonaws.com/cli/0.19.1324/nuon_linux_arm64"
+    sha256 "9808e3907ec87ded5907030798d0b3c80b8299accb2868c8aa8812805601c0e1"
   end
 
   # LSP binary (as a resource)
   if OS.mac? && Hardware::CPU.intel?
     resource "lsp" do
-      url "https://nuon-artifacts.s3.us-west-2.amazonaws.com/lsp/0.19.1322/nuon-lsp_darwin_amd64"
-      sha256 "7d4f1b34f0d9347c3b10a03bc57ad5d00069fcad868e085ea532ff929e996d15"
+      url "https://nuon-artifacts.s3.us-west-2.amazonaws.com/lsp/0.19.1324/nuon-lsp_darwin_amd64"
+      sha256 "5513bcd495284990d5282de06b4175f1a1a00dcfb72e813328b123d9fa8f03a3"
     end
   end
 
   if OS.mac? && Hardware::CPU.arm?
     resource "lsp" do
-      url "https://nuon-artifacts.s3.us-west-2.amazonaws.com/lsp/0.19.1322/nuon-lsp_darwin_arm64"
-      sha256 "e4cdaf5cedb45829e8bc2e5fa71090ce6f804a8cbd5ba0d7090c4b8a448da30f"
+      url "https://nuon-artifacts.s3.us-west-2.amazonaws.com/lsp/0.19.1324/nuon-lsp_darwin_arm64"
+      sha256 "fe87bc89bb80e745d1657612cd3ba9fabe4495338efe5d8cd7ec1d4b571325ee"
     end
   end
 
   if OS.linux? && Hardware::CPU.intel?
     resource "lsp" do
-      url "https://nuon-artifacts.s3.us-west-2.amazonaws.com/lsp/0.19.1322/nuon-lsp_linux_amd64"
-      sha256 "d268c6237f6e9428fc26d95ec1a150a77cc2d9e59c636c5b02f82df2e29608c3"
+      url "https://nuon-artifacts.s3.us-west-2.amazonaws.com/lsp/0.19.1324/nuon-lsp_linux_amd64"
+      sha256 "13439e42e1dfa13901c92d834d8dd00d977c93e5e6b25710b6ce405343539dc5"
     end
   end
 
   if OS.linux? && Hardware::CPU.arm? && !Hardware::CPU.is_64_bit?
     resource "lsp" do
-      url "https://nuon-artifacts.s3.us-west-2.amazonaws.com/lsp/0.19.1322/nuon-lsp_linux_arm"
-      sha256 "8c2035873d9bdb9bb3522b2ba0fac7ac209662f2f9b673436ae75ea134ca1669"
+      url "https://nuon-artifacts.s3.us-west-2.amazonaws.com/lsp/0.19.1324/nuon-lsp_linux_arm"
+      sha256 "239e9b59aa3b73cada5260332ba45efd96bce16322f9e35f949fc685104b1d09"
     end
   end
 
   if OS.linux? && Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
     resource "lsp" do
-      url "https://nuon-artifacts.s3.us-west-2.amazonaws.com/lsp/0.19.1322/nuon-lsp_linux_arm64"
-      sha256 "211ce1ee61f7589f4d6a3291a7a442bbb18915a99d23d5993a707fee1bbeb392"
+      url "https://nuon-artifacts.s3.us-west-2.amazonaws.com/lsp/0.19.1324/nuon-lsp_linux_arm64"
+      sha256 "ca256b939c0a38ef9463c6abdff022eb3976e9fec12c868d4e2dbc8067c50b56"
     end
   end
 
