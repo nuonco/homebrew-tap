@@ -61,7 +61,7 @@ jobs:
 
   auto-approve:
     name: Auto-Approve if Nuonbot
-    if: github.actor == 'nuonbot'
+    if: github.actor == 'nuonbot' || github.actor == 'nuon-actions-oidc[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Approve

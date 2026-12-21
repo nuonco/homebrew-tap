@@ -3,16 +3,35 @@ name: Generate
 on:
   repository_dispatch:
     types: [generate]
+
+permissions:
+  contents: read
+  id-token: write
+
 env:
-  GH_TOKEN: ${{ secrets.NUON_BOT_GITHUB_TOKEN }}
   VERSION: ${{ github.event.client_payload.version }}
+
 jobs:
   generate:
     name: Generate
     runs-on: ubuntu-latest
     steps:
+      - name: Mint installation token via OIDC
+        id: app-token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.NUON_ACTIONS_OIDC_CLIENT_ID }}
+          owner: nuonco
+          repositories: homebrew-tap
+          permission-contents: write
+          permission-metadata: read
+          permission-pull-requests: write
+
       - name: Checkout code
         uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+
       - name: Enable commit signing
         uses: crazy-max/ghaction-import-gpg@e89d40939c28e39f97cf32126055eeae86ba74ec # v6.3.0
         with:
@@ -20,18 +39,24 @@ jobs:
           passphrase: ${{ secrets.NUON_BOT_PASSPHRASE }}
           git_user_signingkey: true
           git_commit_gpgsign: true
+
       - name: Save version
         run: |
           echo "$VERSION" > version.txt
+
       - name: Generate
         run: |
           ./scripts/generate.sh "$VERSION"
+
       - name: Commit changes
         run: |
           git checkout -b "nuonbot/generate-${VERSION}"
           git add .
           git commit -m "ci: generate formula for CLI version ${VERSION}"
           git push -u origin "nuonbot/generate-${VERSION}"
+
       - name: Open PR
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           gh pr create --title "ci: generate formula for CLI version ${VERSION}" --body "ci: generate formula for CLI version ${VERSION}" --label "auto-merge"
